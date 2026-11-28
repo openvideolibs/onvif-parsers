@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.3.1 (2026-11-28)
+
+### Bug fixes
+
+- Ignore ajax line crossing status heartbeat ([`3496d3c`](https://github.com/openvideolibs/onvif-parsers/commit/3496d3c8d10832bd4a9ad7b0e42b2582247f6180))
+
 ## v3.3.0 (2026-11-12)
 
 ### Features
