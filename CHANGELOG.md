@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.4.0 (2026-11-28)
+
+### Features
+
+- Add ignoredtopicerror for intentionally ignored topics ([`470ef55`](https://github.com/openvideolibs/onvif-parsers/commit/470ef55398b601f87cf399ac074e50c6a5e6b4d9))
+
 ## v3.3.1 (2026-11-28)
 
 ### Bug fixes

@@ -11,7 +11,7 @@ from .parsers import (
     uncategorized,  # noqa: F401
 )
 
-__version__ = "3.3.1"
+__version__ = "3.4.0"
 
 __all__ = ["parse"]
 
