@@ -164,6 +164,9 @@ class OnvifEventReceiver:
                 continue
             try:
                 result = await onvif_parsers.parse(topic, "uid", msg)
+            except onvif_parsers.errors.IgnoredTopicError:
+                print(f"ignored topic {topic}, skipping")
+                continue
             except onvif_parsers.errors.UnknownTopicError as e:
                 print(f"unknown topic {e}: {topic}, skipping: {debug_msg()}")
                 continue

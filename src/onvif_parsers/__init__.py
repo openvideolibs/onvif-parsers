@@ -29,11 +29,16 @@ async def parse(topic: str, uid: str, msg: typing.Any) -> list[model.EventEntity
         The parsed EventEntity or an empty list if parsing failed.
 
     Raises:
+        IgnoredTopicError: If the topic is known but intentionally ignored. Callers
+            should silently skip these. Subclasses UnknownTopicError.
         UnknownTopicError: If the topic is not registered in the parser registry.
         AttributeError: If the message structure is invalid.
         KeyError: If expected keys are missing in the message.
 
     """
+    if registry.is_ignored(topic):
+        raise errors.IgnoredTopicError(f"Topic is intentionally ignored: {topic}")
+
     parser = registry.get_parser(topic)
     if parser is None:
         raise errors.UnknownTopicError(f"No parser registered for topic: {topic}")

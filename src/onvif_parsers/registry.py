@@ -20,13 +20,25 @@ class Registry:
 
     def __init__(self) -> None:
         self.registry: dict[str, ParserCallable] = {}
+        self.ignored: set[str] = set()
 
     def register(self, key: str, f: ParserCallable) -> None:
         """Register a parser function under a given key."""
-        if key in self.registry:
+        if key in self.registry or key in self.ignored:
             raise ValueError(f"Key {key} already registered")
 
         self.registry[key] = f
+
+    def ignore(self, key: str) -> None:
+        """Mark a key as known but intentionally ignored."""
+        if key in self.registry or key in self.ignored:
+            raise ValueError(f"Key {key} already registered")
+
+        self.ignored.add(key)
+
+    def is_ignored(self, key: str) -> bool:
+        """Check if a key is intentionally ignored."""
+        return key in self.ignored
 
     def get(self, key: str) -> ParserCallable | None:
         """Get a parser function by key."""
@@ -44,6 +56,16 @@ def register(topic: str) -> Callable[[ParserCallable], ParserCallable]:
         return func
 
     return wrapper
+
+
+def ignore(topic: str) -> None:
+    """Mark an onvif topic as known but intentionally ignored."""
+    _REGISTRY.ignore(topic)
+
+
+def is_ignored(topic: str) -> bool:
+    """Check if an onvif topic is intentionally ignored."""
+    return _REGISTRY.is_ignored(topic)
 
 
 def get_parser(topic: str) -> ParserCallable | None:

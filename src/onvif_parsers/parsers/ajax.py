@@ -84,17 +84,9 @@ async def async_parse_ajax_ring_detector(
     return await _parse_detected(uid, msg, _AJAX_RING_TEMPLATE)
 
 
-@registry.register("tns1:RuleEngine/tnsajax:ObjectDetector/Detection")
-async def async_parse_ajax_object_detector_detection(
-    uid: str, msg: typing.Any
-) -> list[model.EventEntity]:
-    """
-    Ignore AJAX object detector tracking events.
-
-    These are a high-rate stream of per-frame bounding boxes. The same
-    classification is reported by tns1:RuleEngine/ObjectDetection/Object.
-    """
-    return []
+# A high-rate stream of per-frame bounding boxes. The same classification is
+# reported by tns1:RuleEngine/ObjectDetection/Object.
+registry.ignore("tns1:RuleEngine/tnsajax:ObjectDetector/Detection")
 
 
 @registry.register("tns1:RuleEngine/ObjectDetection/Object")
@@ -128,16 +120,8 @@ async def async_parse_ajax_object_detector(
     return []
 
 
-@registry.register("tns1:RuleEngine/tnsajax:LineDetector/Crossing")
-async def async_parse_ajax_line_crossing(
-    uid: str, msg: typing.Any
-) -> list[model.EventEntity]:
-    """
-    Ignore AJAX line crossing status events.
-
-    These are a per-line status heartbeat sent roughly every two seconds, with
-    a crossed attribute only set briefly after a crossing. They only report a
-    single line and can miss crossings. Line crossings are reported reliably,
-    per rule, by the standard tns1:RuleEngine/LineDetector/Crossed topic.
-    """
-    return []
+# A per-line status heartbeat sent roughly every two seconds, with a crossed
+# attribute only set briefly after a crossing. It only reports a single line and
+# can miss crossings. Line crossings are reported reliably, per rule, by the
+# standard tns1:RuleEngine/LineDetector/Crossed topic.
+registry.ignore("tns1:RuleEngine/tnsajax:LineDetector/Crossing")
