@@ -118,6 +118,11 @@ lint.per-file-ignores."src/onvif_parsers/__main__.py" = [
   "T201", # print is legitimate in CLI tool
   "T203", # pprint is legitimate in CLI tool
 ]
+lint.per-file-ignores."tools/**/*" = [
+  "D102", # debug scripts, not library API
+  "D103",
+  "T201", # print is legitimate in CLI tool
+]
 lint.per-file-ignores."tests/**/*" = [
   "D100",
   "D101",
