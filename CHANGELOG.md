@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.5.0 (2026-12-13)
+
+### Features
+
+- Add read-only onvif camera capability prober script ([`80c76f6`](https://github.com/openvideolibs/onvif-parsers/commit/80c76f6e1035c2ca7fc79e95c3bcedc2190d5ad5))
+
 ## v3.4.0 (2026-11-28)
 
 ### Features

@@ -4,7 +4,6 @@ requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.11'",
     "python_full_version < '3.11'",
-    "python_version < '0'",
 ]
 
 [[package]]
@@ -1041,7 +1040,7 @@ wheels = [
 
 [[package]]
 name = "onvif-parsers"
-version = "3.4.0"
+version = "3.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "lxml" },
