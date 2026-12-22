@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.6.0 (2026-12-22)
+
+### Features
+
+- Add openipc parser for tns1:ruleengine/facedetector/face ([`2fb63d7`](https://github.com/openvideolibs/onvif-parsers/commit/2fb63d7988e693daf5854c156963745b61ec065f))
+
 ## v3.5.0 (2026-12-13)
 
 ### Features
